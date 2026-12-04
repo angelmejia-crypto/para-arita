@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Me ama, no me ama</title>
+<title>Para mi Arita ♥</title>
+<meta name="description" content="Una consolita llena de juegos, hecha con amor para Arita.">
+<meta name="theme-color" content="#fdf1f6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_DO">
+<meta property="og:title" content="Para mi Arita ♥">
+<meta property="og:description" content="Una consolita llena de juegos, hecha con amor solo para ti.">
+<meta property="og:url" content="https://angelmejia-crypto.github.io/para-arita/">
+<meta property="og:image" content="https://angelmejia-crypto.github.io/para-arita/foto.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Foto de Arita">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.5 -1 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff8fb8' d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z'/%3E%3Cpath fill='%23ffd1e2' d='M1 1h1v1H1z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -132,20 +146,38 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1
 .fh{position:absolute;inset:0;pointer-events:none}
 .fh i{position:absolute;bottom:-30px;font-style:normal;color:#ff5a8a;animation:up 3.2s linear infinite}
 @keyframes up{to{transform:translateY(-640px) rotate(25deg)}}
+/* contador de días */
+.dias{margin:-4px 0 0;width:100%;display:grid;justify-items:center;background:light-dark(#fff,#2d2548);border-radius:16px;padding:6px 14px 7px;box-shadow:0 2px 0 light-dark(#e6dcfa,#1a1530);font-size:17px;line-height:1.25;color:var(--ink);text-align:center}
+.dias b{color:var(--pink);font-size:24px}
+.dias span{color:var(--pink)}
+.dias small{color:var(--soft);font-size:13px}
+/* colorear por números */
+.screen #cv4{image-rendering:auto;cursor:crosshair}
+.carts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paleta{margin-top:12px;background:#6d5a99;border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.paleta[hidden]{display:none}
+.paleta button{border:0;border-radius:8px;background:#efe6ff;color:#4a3b6b;font:700 12px "Pixelify Sans",monospace;min-height:62px;padding:5px 2px 4px;cursor:pointer;box-shadow:inset 0 -3px 0 #c9b6f2;display:grid;justify-items:center;align-content:center;gap:2px;line-height:1.1;white-space:nowrap}
+.paleta button small{font-size:10px;color:#8a7aa8}
+.paleta button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--pink),inset 0 -3px 0 #c9b6f2}
+.paleta button.ok{opacity:.6}.paleta button.ok small{color:#2f8f5a}
+.paleta .sw{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;text-shadow:0 0 2px #000,0 1px 0 #000;box-shadow:0 0 0 2px #fff,0 0 0 3px #0002}
+.paleta button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="topbar">
     <p class="para">Para mi <b>Arita</b> <svg class="ph" viewBox="0 0 7 6" aria-label="corazón" shape-rendering="crispEdges"><path fill="#ff8fb8" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/><path fill="#ffd1e2" d="M1 1h1v1H1z"/></svg></p>
-    <button class="mus" id="mus" aria-pressed="true" aria-label="Música de fondo">♫ Música</button>
-  </div>
+<button class="mus" id="mus" aria-pressed="true" aria-label="Música de fondo">♫ Música</button>
+</div>
+<div class="dias" id="dias" aria-live="polite"></div>
   <div class="carts" id="carts">
     <button class="cart" data-m="1" style="--c:#ffc2d8"><span><i>🌼</i>Margarita</span></button>
     <button class="cart" data-m="2" style="--c:#ff9fb9"><span><i>💗</i>Corazones</span></button>
     <button class="cart" data-m="3" style="--c:#b5ccf7"><span><i>🔤</i>Sopa</span></button>
     <button class="cart" data-m="4" style="--c:#ffd0a0"><span><i>🍳</i>Cocina</span></button>
-    <button class="cart" data-m="5" style="--c:#b8edcb"><span><i>👗</i>Vestidor</span></button>
+<button class="cart" data-m="5" style="--c:#b8edcb"><span><i>👗</i>Vestidor</span></button>
+<button class="cart" data-m="6" style="--c:#ffe08a"><span><i>🎨</i>Colorear</span></button>
   </div>
   <div class="console">
     <div class="slot" id="slot"><span id="slotLbl">sin cartucho</span></div>
@@ -154,7 +186,8 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1
       <div class="screen">
         <canvas id="cv" width="96" height="128" aria-label="Pantalla del juego"></canvas>
         <canvas id="cv2" width="360" height="480" hidden aria-label="Cocina de Arita"></canvas>
-        <canvas id="cv3" width="360" height="480" hidden aria-label="Vestidor de Arita"></canvas>
+<canvas id="cv3" width="360" height="480" hidden aria-label="Vestidor de Arita"></canvas>
+<canvas id="cv4" width="360" height="480" hidden aria-label="Colorear por números"></canvas>
         <div class="ws" id="ws" hidden></div>
         <div class="msg" id="msg"></div>
         <div class="toast" id="toast"></div>
@@ -167,8 +200,9 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1
     <div class="closet" id="closet" hidden>
       <div class="tabs" id="tabs"></div>
       <div class="opts" id="opts"></div>
-      <div class="acts"><button id="azar">🎲 Al azar</button><button id="listo">¡Listo! ♥</button></div>
-    </div>
+<div class="acts"><button id="azar">🎲 Al azar</button><button id="listo">¡Listo! ♥</button></div>
+</div>
+<div class="paleta" id="paleta" hidden></div>
     <p class="brand" id="brand">Arita <span>♥</span> Boy</p>
     <div class="ctrl">
       <div class="dpad"><button id="dl" aria-label="Izquierda">◀</button><button id="dr" aria-label="Derecha">▶</button></div>
@@ -184,6 +218,12 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1
 </main>
 <script>
 {
+// ---------- contador de días juntos ----------
+const INICIO=new Date(2025,6,1),diasEl=document.getElementById('dias');
+function dias(){const h=new Date(),hoy=new Date(h.getFullYear(),h.getMonth(),h.getDate()),n=Math.round((hoy-INICIO)/864e5);
+let extra='desde el 1 de julio de 2025';if(h.getMonth()==6&&h.getDate()==1)extra='¡Feliz aniversario, mi amor!';else if(n%100==0)extra='¡Hoy cumplimos '+n+' días!';
+diasEl.innerHTML='<div>Llevamos <b>'+n+'</b> días juntos <span aria-hidden="true">♥</span></div><small>'+extra+'</small>'}
+dias();setInterval(dias,60000);
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=96,H=128;
 const msg=document.getElementById('msg'),hint=document.getElementById('hint'),brand=document.getElementById('brand'),aLbl=document.getElementById('aLbl');
 const N=11,CX=48,CY=50,GOAL=15;
@@ -598,19 +638,134 @@ optsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)wear
 document.getElementById('azar').addEventListener('click',azar);
 document.getElementById('listo').addEventListener('click',listo);
 
+
+// ---------- juego 6: colorear por números ----------
+const cv4=document.getElementById('cv4'),cx4=cv4.getContext('2d'),palEl=document.getElementById('paleta');
+const GC=18,GR=24,CS=20,NC=GC*GR;
+const rowsTo=(rows,map)=>rows.join('').split('').map(ch=>map[ch]);
+function gridOf(fn){const g=[];for(let r=0;r<GR;r++)for(let c=0;c<GC;c++)g.push(fn(c,r));return g}
+// 1) Arita (su modelo: pelo negro largo, lentes, florecita rosada, blusa blanca de lunares azules, jean y tenis blancos)
+const ARITA=rowsTo([
+'......hhhhhh......',
+'....fhhhhhhhhff.ff',
+'...fffhhhhhhhfffff',
+'....fhhsssshh.fff.',
+'....hhsksskshh..f.',
+'....hhfssssfhh....',
+'....hhssffsshh....',
+'....hhhsssshhh....',
+'....hhhhsshhhh....',
+'....hwwwwwwwwh....',
+'....swbwwwbwws....',
+'....swwwbwwwbs....',
+'....swbwwwwbws....',
+'....swwwwbwwws....',
+'....sjjjjjjjjs....',
+'.....jjjjjjjj.....',
+'.....jjj..jjj.....',
+'.....jjj..jjj.....',
+'.....jjj..jjj.....',
+'.....jjj..jjj.....',
+'.....jjj..jjj.....',
+'....wwww..wwww....',
+'..................',
+'..................'],{'.':0,h:1,k:1,s:2,w:3,b:4,j:5,f:6});
+// 2) Corazón con nuestros días
+const DIG={5:['###','#..','###','..#','###'],2:['###','..#','###','#..','###'],0:['###','#.#','#.#','#.#','###']};
+const inH=(c,r)=>{const x=(c+.5-9)/7,y=1.25-(r-.5)*(2.25/14);return(x*x+y*y-1)**3-x*x*y**3<=0};
+const CORAZON=gridOf((c,r)=>{
+  if(r>=17&&r<=21){const k=c-3;if(k>=0&&k<11&&k%4<3){const d='520'[Math.floor(k/4)];return DIG[d][r-17][k%4]=='#'?4:0}return 0}
+  if(!inH(c,r))return 0;
+  if(!inH(c-1,r)||!inH(c+1,r)||!inH(c,r-1)||!inH(c,r+1))return 2;
+  if((c==4||c==5)&&(r==4||r==5)||(c==6&&r==4))return 3;
+  return 1});
+// 3) Margarita en su matica
+const MARG=gridOf((c,r)=>{const x=c+.5-9,y=r+.5-7.5,d=Math.hypot(x,y),a=Math.atan2(y,x);
+  if(d<1.2)return 3;if(d<2.4)return 2;if(d<5.4&&Math.cos(8*a)>-.75)return 1;
+  if(r>=18){if(r==18&&c>=3&&c<=14)return 7;const w=6-Math.floor((r-19)/2);if(r>18&&c>=9-w&&c<9+w)return 6}
+  if(r>=10&&r<18&&(c==8||c==9))return 4;
+  if((r==13&&c>=5&&c<=7)||(r==14&&c>=6&&c<=7)||(r==15&&c>=10&&c<=12)||(r==16&&c>=10&&c<=11))return 5;
+  return 0});
+// 4) Atardecer en la playa
+const HOJAS=new Set(['5,4','6,4','7,4','3,5','4,5','8,5','9,5','10,5','1,6','2,6','3,6','4,6','5,6','6,6','7,6','8,6','9,6','10,6','11,6','0,7','1,7','5,7','6,7','11,7','12,7','0,8','12,8','13,8']);
+const PLAYA=gridOf((c,r)=>{
+  if(HOJAS.has(c+','+r))return 7;
+  const tx=Math.round(4+(20-r)*.17);if(r>=7&&r<=21&&(c==tx||(r>14&&c==tx-1)))return 6;
+  if(r<=11&&Math.hypot(c+.5-12.5,r+.5-10)<3.4)return 2;
+  if(r<=4)return 0;if(r<=11)return 1;
+  if(r<=16)return(c*2+r*3)%7==0?4:3;
+  {const HP=['xx.xx','xxxxx','.xxx.','..x..'],hr=r-18,hc=c-11;if(hr>=0&&hr<4&&hc>=0&&hc<5&&HP[hr][hc]=='x')return 0}
+  return 5});
+const PICS=[
+ {n:'Arita',g:ARITA,pal:[['Lila','#e3d4ff'],['Negro','#2b2024'],['Canela','#b9825f'],['Blanco','#f6f7ff'],['Azul','#4a6fd6'],['Marino','#2c3566'],['Rosa','#ff8fb8']]},
+ {n:'Corazón',g:CORAZON,pal:[['Rosadito','#ffe3ee'],['Rojo','#ff4d6d'],['Vino','#b8233f'],['Blanco','#ffffff'],['Morado','#6d5a99']]},
+ {n:'Margarita',g:MARG,pal:[['Celeste','#d9ecff'],['Blanco','#ffffff'],['Amarillo','#ffd23f'],['Naranja','#f2994a'],['Verde','#4caf6a'],['Verde claro','#9be08f'],['Barro','#d9774a'],['Café','#9a4f2e']]},
+ {n:'Playa',g:PLAYA,pal:[['Rosado','#ff9fbf'],['Melocotón','#ffd29a'],['Sol','#ffe066'],['Mar','#4f9ae0'],['Espuma','#bfe3fb'],['Arena','#f3d9a4'],['Tronco','#8a5a3c'],['Hoja','#3e9d5a']]}];
+let pi=0,sel=0,paint=[],cDone=false,cDrag=false,cFlash=0,cBorrar=0,cSparks=[],lastWrong=-1;
+const remC=k=>{let n=0;for(let i=0;i<NC;i++)if(!paint[i]&&PICS[pi].g[i]==k)n++;return n};
+const nextC=()=>{const n=PICS[pi].pal.length;for(let j=0;j<n;j++){const k=(sel+j)%n;if(remC(k))return k}return sel};
+function saveC(){try{localStorage.setItem('arita-color-'+pi,paint.map(b=>b?1:0).join(''))}catch(e){}}
+function loadC(){paint=null;try{const s=localStorage.getItem('arita-color-'+pi);if(s&&s.length==NC)paint=[...s].map(x=>x=='1')}catch(e){}
+  if(!paint)paint=Array(NC).fill(false);sel=0;sel=nextC();cDone=paint.every(Boolean);cSparks=[];renderPal();hintC();aLbl.textContent=cDone?'Siguiente':'Pista';say('')}
+function hintC(){hint.innerHTML='Dibujo <b>'+(pi+1)+'</b> de '+PICS.length+': <b>'+PICS[pi].n+'</b>. '+(cDone?'¡Lo terminaste! Toca A para el siguiente dibujo.':'Escoge un color y pinta los cuadritos que tienen su número. Puedes arrastrar el dedo. ◀ ▶ cambian el dibujo.')}
+function renderPal(){palEl.innerHTML=PICS[pi].pal.map(([n,c],k)=>{const f=remC(k);return'<button data-k="'+k+'" aria-pressed="'+(k==sel)+'"'+(f?'':' class="ok"')+'><span class="sw" style="background:'+c+'">'+(k+1)+'</span>'+n+'<small>'+(f?'faltan '+f:'¡listo!')+'</small></button>'}).join('')}
+function resetC(){loadC()}
+function picC(dir){pi=(pi+dir+PICS.length)%PICS.length;loadC();blip(520)}
+function burstC(x,y,n,hearts){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*2.5;cSparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1,h:hearts&&i%2==0,c:['#ff8fb8','#ffd66b','#ffffff','#a9e5bf','#c9b6f2'][i%5]})}}
+function paintAt(e,first){const r=cv4.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/r.width*GC),w=Math.floor((e.clientY-r.top)/r.height*GR);
+  if(c<0||c>=GC||w<0||w>=GR)return;const i=w*GC+c,k=PICS[pi].g[i];if(paint[i])return;
+  if(k!=sel){if(first&&i!=lastWrong){lastWrong=i;toast('Ese cuadrito es el '+(k+1));blip(160)}return}
+  paint[i]=true;lastWrong=-1;saveC();blip(500+(i%7)*40);burstC((c+.5)*CS,(w+.5)*CS,3);
+  if(!remC(k)){if(paint.every(Boolean)){cDone=true;renderPal();say('¡QUÉ<br>OBRA!','fin si');aLbl.textContent='Siguiente';hintC();setTimeout(()=>{if(mode==6&&cDone)say('')},2600);burstC(180,240,40,1);
+      [523,659,784,1047,1319].forEach((f,j)=>setTimeout(()=>blip(f),j*110))}
+    else{toast('¡Listo el '+(k+1)+'!',1);[784,1047].forEach((f,j)=>setTimeout(()=>blip(f),j*90));sel=nextC();renderPal()}}
+  else if(first||i%5==0)renderPal()}
+function actC(){if(cDone)return picC(1);if(!remC(sel))sel=nextC();renderPal();cFlash=100;blip(600)}
+function borrarC(){if(Date.now()-cBorrar>2500){cBorrar=Date.now();toast('Toca B otra vez para borrar');return blip(330)}
+  cBorrar=0;paint=Array(NC).fill(false);saveC();loadC();toast('Dibujo borrado');blip(250)}
+function drawC(){const d=cx4,P_=PICS[pi];d.setTransform(1,0,0,1,0,0);d.fillStyle='#ffffff';d.fillRect(0,0,360,480);
+  d.font='700 12px "Pixelify Sans",monospace';d.textAlign='center';d.textBaseline='middle';
+  const pulse=cFlash>0?(Math.sin(cFlash/4)+1)/2:0;if(cFlash>0)cFlash--;
+  for(let i=0;i<NC;i++){const x=(i%GC)*CS,y=Math.floor(i/GC)*CS,k=P_.g[i];
+    if(paint[i]){d.fillStyle=P_.pal[k][1];d.fillRect(x,y,CS,CS);continue}
+    if(k==sel){d.fillStyle=pulse>.5?'#ffe3ee':'#f1eaff';d.fillRect(x,y,CS,CS)}
+    d.fillStyle=k==sel?'#4a3b6b':'#bdb3d6';d.fillText(k+1,x+CS/2,y+CS/2+1)}
+  if(!cDone){d.beginPath();for(let c=0;c<=GC;c++){d.moveTo(c*CS+.5,0);d.lineTo(c*CS+.5,480)}for(let r=0;r<=GR;r++){d.moveTo(0,r*CS+.5);d.lineTo(360,r*CS+.5)}d.strokeStyle='#ebe4f7';d.lineWidth=1;d.stroke()}
+  else if(t%40==0)burstC(30+Math.random()*300,40+Math.random()*400,6,1);
+  cSparks=cSparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.l-=.02;d.globalAlpha=Math.max(0,Math.min(1,p.l*1.5));p.h?heartP(d,p.x,p.y,10,p.c):star(d,p.x,p.y,6,p.c);d.globalAlpha=1;return p.l>0})}
+cv4.addEventListener('pointerdown',e=>{e.preventDefault();cDrag=true;try{cv4.setPointerCapture(e.pointerId)}catch(_){}if(!cDone)paintAt(e,true)});
+cv4.addEventListener('pointermove',e=>{if(cDrag&&!cDone)paintAt(e,false)});
+addEventListener('pointerup',()=>{cDrag=false});
+palEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.k;cFlash=60;renderPal();blip(520)});
+
 // ---------- música de fondo ----------
 const mus={on:true,timer:0,next:0,step:0,out:null};
 try{if(localStorage.getItem('arita-musica')=='0')mus.on=false}catch(e){}
 const musBtn=document.getElementById('mus');musBtn.setAttribute('aria-pressed',mus.on);
-const hz=m=>440*2**((m-69)/12),CH=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,64]],MEL=[72,74,76,79,81,84];
+const hz=m=>440*2**((m-69)/12);
+// bachatita original (La menor – Fa – Do – Sol): requinto, bajo, güira y bongó
+const BPM=126,E8=60/BPM/2,ARP=[0,1,2,1,0,2,1,2];
+const CH=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]],BAS=[45,41,48,43];
+const MEL=[76,0,77,76,74,0,72,0, 72,0,0,74,72,0,69,0, 67,0,72,0,74,76,0,0, 74,0,0,0,71,0,0,0,
+ 76,0,77,79,81,0,79,0, 77,0,76,0,77,0,72,0, 76,0,74,72,74,0,76,0, 74,0,71,0,69,0,0,0];
+let noiseBuf=null;
+function guira(t0,vol){if(!noiseBuf){noiseBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.08),ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=5000;
+v.gain.setValueAtTime(vol,t0);v.gain.exponentialRampToValueAtTime(.0001,t0+.06);s.connect(f).connect(v).connect(mus.out);s.start(t0);s.stop(t0+.08)}
+function bongo(t0,f0,vol){const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f0*.6,t0+.12);
+v.gain.setValueAtTime(vol,t0);v.gain.exponentialRampToValueAtTime(.0001,t0+.15);o.connect(v).connect(mus.out);o.start(t0);o.stop(t0+.17)}
 function tone(f,t0,dur,type,vol,att){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(vol,t0+att);v.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(v).connect(mus.out);o.start(t0);o.stop(t0+dur+.05)}
-function sched(){const BT=.42;while(mus.next<ac.currentTime+1){const s=mus.step,ch=CH[Math.floor(s/8)%4],t0=mus.next;
-  if(s%8==0)ch.forEach((m,i)=>tone(hz(m),t0,BT*9,'sine',i?.045:.06,.8));
-  if(s%2==0)tone(hz(ch[(s/2)%4]+12),t0,BT*2.4,'triangle',.018,.02);
-  if(s%2==1&&Math.random()<.28)tone(hz(MEL[Math.floor(Math.random()*MEL.length)]),t0,BT*4,'sine',.03,.05);
-  mus.step++;mus.next+=BT}}
+function sched(){while(mus.next<ac.currentTime+.6){const s=mus.step%64,b=Math.floor(s/8)%4,e=s%8,t0=mus.next,ch=CH[b];
+tone(hz(ch[ARP[e]]+12),t0,.32,'triangle',e%2?.02:.028,.005);
+if(e==0)ch.forEach(m=>tone(hz(m),t0,E8*7,'sine',.016,.05));
+if(e==0||e==4)tone(hz(BAS[b]),t0,E8*2.6,'sine',.09,.01);
+if(e==3||e==7)tone(hz(BAS[b]+7),t0,E8*1.4,'sine',.06,.01);
+guira(t0,e%2?.012:.022);
+if(e==2)bongo(t0,260,.035);if(e==6)bongo(t0,330,.05);if(e==7)bongo(t0,440,.04);
+const m=MEL[s];if(m){let n=1;while(n<4&&!MEL[(s+n)%64])n++;tone(hz(m),t0,E8*n*1.15+.15,'triangle',.034,.02)}
+mus.step++;mus.next+=E8}}
 function musicOn(){try{ac=ac||new AudioContext();if(ac.state=='suspended')ac.resume();
-  if(!mus.out){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;mus.out=ac.createGain();mus.out.gain.value=0;mus.out.connect(lp).connect(ac.destination)}
+  if(!mus.out){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6000;mus.out=ac.createGain();mus.out.gain.value=0;mus.out.connect(lp).connect(ac.destination)}
   mus.out.gain.cancelScheduledValues(ac.currentTime);mus.out.gain.setTargetAtTime(.6,ac.currentTime,.6);
   if(!mus.timer){mus.next=ac.currentTime+.15;mus.timer=setInterval(sched,200);sched()}}catch(e){}}
 function musicOff(){if(!mus.out)return;mus.out.gain.cancelScheduledValues(ac.currentTime);mus.out.gain.setTargetAtTime(0,ac.currentTime,.25);clearInterval(mus.timer);mus.timer=0}
@@ -621,7 +776,7 @@ musBtn.addEventListener('click',()=>{gest=true;mus.on=!mus.on;musBtn.setAttribut
 
 // ---------- cartuchos ----------
 const carts=[...document.querySelectorAll('.cart')],slot=document.getElementById('slot'),slotLbl=document.getElementById('slotLbl'),bootEl=document.getElementById('boot');
-const GAMES=['','Margarita','Corazones','Sopa de letras','Cocina','Vestidor'];
+const GAMES=['','Margarita','Corazones','Sopa de letras','Cocina','Vestidor','Colorear'];
 let inserting=false;
 function insert(m){if(inserting)return;if(m==mode){RESET[m]();blip(330);return}inserting=true;gest=true;if(mus.on)musicOn();
   const c=carts[m-1];carts.forEach(x=>x.classList.remove('in'));c.classList.add('go');slot.classList.remove('on');blip(330);setTimeout(()=>blip(220),160);
@@ -634,6 +789,7 @@ document.getElementById('carts').addEventListener('click',e=>{const c=e.target.c
 // ---------- bucle y controles ----------
 let lastT=performance.now();
 function frame(now){t++;const dt=Math.min(.05,((now||lastT)-lastT)/1000);lastT=now||lastT;
+  if(mode==6){drawC();requestAnimationFrame(frame);return}
   if(mode==5){drawD();requestAnimationFrame(frame);return}
   if(mode==4){updK(dt);drawK();requestAnimationFrame(frame);return}
   g.drawImage(bg,0,0);
@@ -641,11 +797,11 @@ function frame(now){t++;const dt=Math.min(.05,((now||lastT)-lastT)/1000);lastT=n
     if(on&&s.p%3<1){P('#fff8',s.x+1,s.y);P('#fff8',s.x-1,s.y);P('#fff8',s.x,s.y+1);P('#fff8',s.x,s.y-1)}});
   if(mode==1)draw1();else if(mode==2)draw2();burst();requestAnimationFrame(frame)}
 const RESET=[()=>{say('ELIGE UN<br>CARTUCHO','si');hint.innerHTML='Toca un <b>cartucho</b> de arriba para meterlo en la consola y empezar a jugar.';hearts=[];heartTimer=0},
-  ()=>reset1(),()=>reset2(),()=>reset3(),()=>resetK(),()=>resetD()];
+()=>reset1(),()=>reset2(),()=>reset3(),()=>resetK(),()=>resetD(),()=>resetC()];
 function setMode(m){mode=m;
-  brand.innerHTML=['Arita <span>♥</span> Boy','Me ama <span>♥</span> No me ama','Atrapa <span>♥</span> corazones','Sopa de <span>♥</span> letras','','El clóset <span>♥</span> de Arita'][m];
-  aLbl.textContent=['Jugar','Arrancar','Empezar','Pista','Servir','Listo'][m];bLbl.textContent=m==4?'Botar':m==5?'Azar':'Reiniciar';ws.hidden=m!=3;wl.hidden=m!=3;
-  cv.hidden=m>=4;cv2.hidden=m!=4;cv3.hidden=m!=5;tray.hidden=m!=4;ordEl.hidden=m!=4;closet.hidden=m!=5;fotoEl.hidden=true;
+  brand.innerHTML=['Arita <span>♥</span> Boy','Me ama <span>♥</span> No me ama','Atrapa <span>♥</span> corazones','Sopa de <span>♥</span> letras','','El clóset <span>♥</span> de Arita','Colorea <span>♥</span> por números'][m];
+aLbl.textContent=['Jugar','Arrancar','Empezar','Pista','Servir','Listo','Pista'][m];bLbl.textContent=m==4?'Botar':m==5?'Azar':m==6?'Borrar':'Reiniciar';ws.hidden=m!=3;wl.hidden=m!=3;
+  cv.hidden=m>=4;cv2.hidden=m!=4;cv3.hidden=m!=5;cv4.hidden=m!=6;palEl.hidden=m!=6;tray.hidden=m!=4;ordEl.hidden=m!=4;closet.hidden=m!=5;fotoEl.hidden=true;
   document.getElementById('book').hidden=m!=4;toastEl.className='toast';cv.style.cursor=m==1||m==2?'pointer':'default';
   if(m==3)lvl=0;RESET[m]();blip(500)}
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
@@ -653,16 +809,16 @@ let drag=false;
 cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e);if(mode==1)pluck(x,y);else if(mode==2){if(!run)start2();drag=true;target=x}});
 cv.addEventListener('pointermove',e=>{if(mode==2&&drag)target=pos(e)[0]});
 addEventListener('pointerup',()=>{drag=false;left=right=false});
-const actA=()=>mode==0?insert(1):mode==1?pluck():mode==2?start2():mode==3?act3():mode==5?listo():(kRun?serveAny():startK());
-const actB=()=>{if(mode==5)return azar();if(mode==4&&kRun){plate=[];baked=false;inOven=false;toast('Plato a la basura');blip(250)}else{RESET[mode]();blip(330)}};
+const actA=()=>mode==0?insert(1):mode==1?pluck():mode==2?start2():mode==3?act3():mode==5?listo():mode==6?actC():(kRun?serveAny():startK());
+const actB=()=>{if(mode==5)return azar();if(mode==6)return borrarC();if(mode==4&&kRun){plate=[];baked=false;inOven=false;toast('Plato a la basura');blip(250)}else{RESET[mode]();blip(330)}};
 document.getElementById('bA').addEventListener('click',actA);
 document.getElementById('bB').addEventListener('click',actB);
 const hold=(id,on)=>{const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=5)on(true)});el.addEventListener('pointerleave',()=>on(false))};
 hold('dl',v=>left=v);hold('dr',v=>right=v);
-document.getElementById('dl').addEventListener('click',()=>{if(mode==5)cycle(-1)});
-document.getElementById('dr').addEventListener('click',()=>{if(mode==5)cycle(1)});
-addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){if(mode==5)cycle(-1);else left=true}else if(e.key=='ArrowRight'){if(mode==5)cycle(1);else right=true}
-  else if(e.key>='1'&&e.key<='5'&&e.target.tagName!='INPUT')insert(+e.key)
+document.getElementById('dl').addEventListener('click',()=>{if(mode==5)cycle(-1);else if(mode==6)picC(-1)});
+document.getElementById('dr').addEventListener('click',()=>{if(mode==5)cycle(1);else if(mode==6)picC(1)});
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){if(mode==5)cycle(-1);else if(mode==6)picC(-1);else left=true}else if(e.key=='ArrowRight'){if(mode==5)cycle(1);else if(mode==6)picC(1);else right=true}
+  else if(e.key>='1'&&e.key<='6'&&e.target.tagName!='INPUT')insert(+e.key)
   else if(e.key==' '||e.key=='Enter'){if(e.target.tagName=='BUTTON')return;e.preventDefault();actA()}else if(e.key=='r'||e.key=='R')actB()});
 addEventListener('keyup',e=>{if(e.key=='ArrowLeft')left=false;else if(e.key=='ArrowRight')right=false});
 RESET[0]();requestAnimationFrame(frame);
