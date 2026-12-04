@@ -398,7 +398,7 @@ const pic=(fn,size)=>{const c=document.createElement('canvas');c.width=c.height=
 const DIMG={};Object.keys(DSH).forEach(r=>DIMG[r]=pic((c,x,y,s)=>DSH[r](c,x,y,s),96));
 tray.innerHTML=Object.keys(NAMES).map(id=>'<button data-id="'+id+'"><img src="'+pic((c,x,y,s)=>ING[id](c,x,y,s,0),96)+'" alt="">'+NAMES[id]+'</button>').join('');
 document.getElementById('recs').innerHTML=Object.values(RECIPES).map(r=>'<li><b>'+r.n+'</b>: '+r.i.map(x=>NAMES[x].toLowerCase()+(COOK[x]?' ('+COOK[x]+')':'')).join(', ')+(r.horno?' y al horno':'')+'</li>').join('');
-const DAY=8,SX=[30,90],PL={x:30,y:76,w:28,h:20},OL={x:62,y:74,w:22,h:22},HO={x:90,y:64,w:28,h:32};
+const DAY=20,SX=[30,90],PL={x:30,y:76,w:28,h:20},OL={x:62,y:74,w:22,h:22},HO={x:90,y:64,w:28,h:32};
 const LOOKS=[{h:'#5a3a2a',s:'#ffd2a8',c:'#8fb2f0',t:1},{h:'#e8c86a',s:'#f6d2b8',c:'#ff9ec7',t:2},{h:'#2b2024',s:'#a8714f',c:'#a9e5bf',t:0},{h:'#b0563a',s:'#f2c4a0',c:'#c9b6f2',t:2},{h:'#3a3a4a',s:'#d9a07a',c:'#ffd66b',t:1},{h:'#8a5a44',s:'#c98e68',c:'#ff8a5c',t:0}];
 let kRun=false,kDone=false,slots=[null,null],plate=[],baked=false,inOven=false,ovenT=0,plancha=null,olla=null,served=0,arrived=0,coins=0,nextIn=0,kHearts=[],toastT=0,ordSig='';
 function toast(m,good){toastEl.textContent=m;toastEl.className='toast on'+(good?' good':'');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.className='toast',1300)}
@@ -411,7 +411,7 @@ function resetK(){kRun=false;kDone=false;slots=[null,null];plate=[];baked=false;
   say('LA COCINA<br>DE ARITA','si');hint.textContent='Toca A para abrir el restaurante. Mira lo que pide cada cliente arriba de su cabeza y en las tarjetas de pedidos, arma el plato con los ingredientes y toca al cliente para servirle.';hud();orders()}
 function startK(){resetK();kRun=true;nextIn=.6;say('');hint.textContent='La carne va a la plancha, los fideos y el tteok a la olla y la pizza al horno. Toca la estación para sacar lo que está listo. B bota el plato.';blip(660)}
 function endK(){kRun=false;kDone=true;say('¡DÍA<br>COMPLETO!','fin si');blip(880);setTimeout(()=>blip(1175),140);orders();
-  hint.textContent='Atendiste '+served+' de '+DAY+' clientes y ganaste '+coins+' monedas. '+(served>=7?'¡La mejor chef del mundo!':served>=4?'¡Muy bien, chef!':'¡Mañana te sale mejor!')+' Toca A para otro día.'}
+  hint.textContent='Atendiste '+served+' de '+DAY+' clientes y ganaste '+coins+' monedas. '+(served>=17?'¡La mejor chef del mundo!':served>=10?'¡Muy bien, chef!':'¡Mañana te sale mejor!')+' Toca A para otro día.'}
 function spawnC(i){const ks=Object.keys(RECIPES);slots[i]={r:ks[Math.floor(Math.random()*ks.length)],look:LOOKS[Math.floor(Math.random()*LOOKS.length)],p:1,max:Math.max(30,50-arrived*2),x:i?KW+16:-16,st:'in',mood:0,wrong:0};arrived++;hud();blip(520)}
 function addPlate(id){if(inOven)return no('El plato está en el horno');if(plate.includes(id))return no('Ya tiene '+NAMES[id].toLowerCase());if(plate.length>=6)return no('El plato está lleno');plate.push(id);baked=false;blip(520)}
 function trayTap(id){if(!kRun)return startK();const s=COOK[id];
@@ -641,9 +641,9 @@ document.getElementById('listo').addEventListener('click',listo);
 
 // ---------- juego 6: colorear por números ----------
 const cv4=document.getElementById('cv4'),cx4=cv4.getContext('2d'),palEl=document.getElementById('paleta');
-const GC=18,GR=24,CS=20,NC=GC*GR;
+let GC=18,GR=24,CS=20,NC=GC*GR;
 const rowsTo=(rows,map)=>rows.join('').split('').map(ch=>map[ch]);
-function gridOf(fn){const g=[];for(let r=0;r<GR;r++)for(let c=0;c<GC;c++)g.push(fn(c,r));return g}
+function gridOf(fn){const g=[];for(let r=0;r<24;r++)for(let c=0;c<18;c++)g.push(fn(c,r));return g}
 // 1) Arita (su modelo: pelo negro largo, lentes, florecita rosada, blusa blanca de lunares azules, jean y tenis blancos)
 const ARITA=rowsTo([
 '......hhhhhh......',
@@ -696,16 +696,127 @@ const PLAYA=gridOf((c,r)=>{
   if(r<=16)return(c*2+r*3)%7==0?4:3;
   {const HP=['xx.xx','xxxxx','.xxx.','..x..'],hr=r-18,hc=c-11;if(hr>=0&&hr<4&&hc>=0&&hc<5&&HP[hr][hc]=='x')return 0}
   return 5});
+// 5) Capibara con su mandarina
+const CAPI=rowsTo([
+'.........55.......',
+'.......4445.......',
+'......444444......',
+'......444444......',
+'.......4444.......',
+'....2211111122....',
+'....1111111111....',
+'....1131111311....',
+'....1111111111....',
+'....1711111171....',
+'....1112222111....',
+'....1112332111....',
+'.....11122111.....',
+'...111111111111...',
+'..11111111111111..',
+'..11111111111111..',
+'..11211111111211..',
+'..11111111111111..',
+'..11111111111111..',
+'..11111111111111..',
+'...111111111111...',
+'...22.22..22.22...',
+'666666666666666666',
+'666666666666666666'],{'.':0,'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7});
+// 6) Dálmata
+const DALMA=rowsTo([
+'..................',
+'..................',
+'.....11111111.....',
+'...221111111122...',
+'..22211121111222..',
+'..22211111111222..',
+'..22212111111222..',
+'..22211211211222..',
+'...2211111111 22...'.replace(' ',''),
+'....2111221112....',
+'.....11144111.....',
+'.....33333333.....',
+'....1111661111....',
+'...111211111121...',
+'...112111111111...',
+'...111111122111...',
+'...121111112111...',
+'...111122111111...',
+'...111122111121...',
+'...111111111111...',
+'...111511115111...',
+'..11111155111111..',
+'..................',
+'..................'],{'.':0,'1':1,'2':2,'3':3,'4':4,'5':5,'6':6});
+// 7) Gatito
+const GATO=rowsTo([
+'..................',
+'..................',
+'....1........1....',
+'...151......151...',
+'...1551....1551...',
+'...111122221111...',
+'...111112211111...',
+'...114111111411...',
+'...114111111411...',
+'..21133355333112..',
+'...113333333311...',
+'..21133433433112..',
+'....1113333111....',
+'.....11111111.....',
+'....1111331111....',
+'...112133331211...',
+'...112133331211...',
+'...111133331111...',
+'...121133331121.2.',
+'...111133331111.1.',
+'...11331111331111.',
+'..................',
+'..................',
+'..................'],{'.':0,'1':1,'2':2,'3':3,'4':4,'5':5});
+// 8) Pastel de aniversario
+const PASTEL=gridOf((c,r)=>{
+  if(r>=2&&r<=3&&(c==8||c==9))return 5;
+  if(r>=4&&r<=7&&(c==8||c==9))return 4;
+  if(r>=8&&r<=12&&c>=4&&c<=13){if(r==8)return(c==5||c==12)?3:1;return 2}
+  if(r>=13&&r<=19&&c>=2&&c<=15){if(r==13||(r==14&&c%3==0))return 2;if(r==19)return 7;if(r==16&&c%4==1)return 3;return 1}
+  if((r==20&&c>=1&&c<=16)||(r==21&&c>=3&&c<=14))return 6;
+  return 0});
+// 9) Mariposa
+const MARI=gridOf((c,r)=>{const x=c+.5-9,ax=Math.abs(x),y=r+.5;
+  if(ax<1&&r>=6&&r<=18)return 3;
+  if((r==3&&(c==5||c==12))||(r==4&&(c==6||c==11))||(r==5&&(c==7||c==10)))return 3;
+  const w=(cx,cy,rx,ry,sr)=>{const d=((ax-cx)/rx)**2+((y-cy)/ry)**2;if(d>=1)return-1;if(d>.6)return 2;if(Math.hypot(ax-cx,y-cy)<sr)return 4;return 1};
+  let v=w(4.8,9,4.2,4.2,1.4);if(v>=0)return v;v=w(4.2,16,3.4,3.2,1);if(v>=0)return v;
+  if(r>=21)return 5;return 0});
+// 10) Helado
+const HELADO=gridOf((c,r)=>{const x=c+.5-9,y=r+.5;
+  if(Math.hypot(x,y-4)<1.3)return 5;
+  const inF=Math.hypot(x,y-8.2)<3.8,inV=Math.hypot(x,y-12)<4.6;
+  if(inF||inV){if((c*7+r*3)%9==0)return 6;return inF?3:4}
+  if(r>=14){const w=4.4-(r-14)*.46;if(Math.abs(x)<w)return((c+r)%3==0||(c-r+30)%3==0)?2:1}
+  return 0});
 const PICS=[
  {n:'Arita',g:ARITA,pal:[['Lila','#e3d4ff'],['Negro','#2b2024'],['Canela','#b9825f'],['Blanco','#f6f7ff'],['Azul','#4a6fd6'],['Marino','#2c3566'],['Rosa','#ff8fb8']]},
  {n:'Corazón',g:CORAZON,pal:[['Rosadito','#ffe3ee'],['Rojo','#ff4d6d'],['Vino','#b8233f'],['Blanco','#ffffff'],['Morado','#6d5a99']]},
  {n:'Margarita',g:MARG,pal:[['Celeste','#d9ecff'],['Blanco','#ffffff'],['Amarillo','#ffd23f'],['Naranja','#f2994a'],['Verde','#4caf6a'],['Verde claro','#9be08f'],['Barro','#d9774a'],['Café','#9a4f2e']]},
- {n:'Playa',g:PLAYA,pal:[['Rosado','#ff9fbf'],['Melocotón','#ffd29a'],['Sol','#ffe066'],['Mar','#4f9ae0'],['Espuma','#bfe3fb'],['Arena','#f3d9a4'],['Tronco','#8a5a3c'],['Hoja','#3e9d5a']]}];
+ {n:'Playa',g:PLAYA,pal:[['Rosado','#ff9fbf'],['Melocotón','#ffd29a'],['Sol','#ffe066'],['Mar','#4f9ae0'],['Espuma','#bfe3fb'],['Arena','#f3d9a4'],['Tronco','#8a5a3c'],['Hoja','#3e9d5a']]},
+ {n:'Capibara',g:CAPI,pal:[['Verde agua','#c8f0e0'],['Café','#b07a45'],['Café oscuro','#6b4528'],['Negro','#2b2024'],['Mandarina','#ff9a3c'],['Hoja','#4caf6a'],['Pasto','#9be08f'],['Rosa','#ff9eb0']]},
+ {n:'Dálmata',g:DALMA,pal:[['Amarillito','#fff3c4'],['Blanco','#ffffff'],['Negro','#2b2024'],['Rojo','#e04848'],['Rosa','#ff8fb8'],['Gris','#c9c9d6'],['Dorado','#ffd23f']]},
+ {n:'Gatito',g:GATO,pal:[['Rosadito','#ffe3ee'],['Naranja','#f2994a'],['Naranja oscuro','#c96a28'],['Blanco','#ffffff'],['Negro','#2b2024'],['Rosa','#ff8fb8']]},
+ {n:'Pastel',g:PASTEL,pal:[['Lila','#e3d4ff'],['Rosa','#ff9ec7'],['Crema','#fff1d6'],['Rojo','#e04848'],['Azul','#8fb2f0'],['Llama','#ffd23f'],['Plato','#a993dd'],['Chocolate','#7a4a36']]},
+ {n:'Mariposa',g:MARI,pal:[['Celeste','#d9ecff'],['Morado','#a58ae0'],['Rosa','#ff8fb8'],['Oscuro','#4a3b6b'],['Amarillo','#ffd66b'],['Pasto','#9be08f']]},
+ {n:'Helado',g:HELADO,pal:[['Menta','#c8f0d8'],['Barquilla','#e8b86a'],['Rayas','#c98a3c'],['Fresa','#ff9ec7'],['Vainilla','#fff1d6'],['Cereza','#e04848'],['Chispitas','#8fb2f0']]},
+ {n:'Foto 1',w:30,h:40,g:'333322333211112335666444444664333322333221122335655444444664333222353331123355655444444664332211356555223355605644444664322212356555323556606644444664323212335555322356600644444664323322335533333356600644444664323533555335666556600544444664322553333225655666600564444664333332122225666666600064444664533222112225556666600064444664532112222565555555660054444664532223233565553555665554444664552223536665553321111566444664555333555611113321111115544664555655551111566651111112225566655665111666555555111111122233661111116333322333311111111222111166666333222223351111111122666666665332111122352111111222666666665322111122255611111222666666553322111112355661111222666622253321111133335362222222600000055553311133223300553322000000035333332235553310055533000000033333232232233310005555000000033322232122113330000000000000332222121112111230000000000000332211122223111230000333000000032211222113322233366666000000033222222113332256666666000000003222332111332256666666000000003322231111332556666666000000003322233212222556666666000000000332222222225556666666000000000033322111225536666666330000000055533322265336666666332223333366666666666236666666333333333366666666662236666666333333333366666666632266666666',pal:[['Gris claro', '#aab4be'], ['Canela', '#c7885f'], ['Mostaza', '#9c6441'], ['Café', '#6e4a31'], ['Azul oscuro', '#00426e'], ['Café oscuro', '#422916'], ['Negro', '#08080a']]},
+ {n:'Foto 2',w:30,h:40,g:'000000000555443330000000022222000000000555444333000000055222000000000666644433000033335222000000033366444443333333335222333003443334444333333333333222443333443333444333000000333222664430344440446663334443333222444440334400446666446663333222334444030000006666446666333322443344003303006666006666633322443334000333003444000333000222333334400033333333000000000222333334664430343333000000002222333344666000343446660033322222444333663000334646644034466552644433333300004666644444466555666666664433304660000044666655666666664466004666000446656655666664466633006666666446655655666666664433446666666466555555666666666666666666666655555555666666666666660066666555555555666666666666640365565555555555666666666666640365555555555555666666666666666655555555555555666666666663666655555555555555666666446606666555555555555555666665433006665555555555555555556565665556655555555555555655555555566566555555555555555665655555555565555555555555555665665555554655555554455555555666666555554655533553455555555666666665555555553553033354455666566666665555563333033333355566556556655553363343011333335566556555665553363441111111115566655555666555344441111111113666665555566655311111111111113556666555555555333111111111116666',pal:[['Piel clara', '#de9b72'], ['Amarillo', '#efee0b'], ['Turquesa', '#0598d3'], ['Canela', '#9c6d3d'], ['Café oscuro', '#5e3b1c'], ['Negro', '#212827'], ['Azul oscuro', '#170c07']]},
+ {n:'Foto 3',w:30,h:40,g:'000000000066554442233666000000000000000066555442233366600000000000000666553333112266600000000000000666554433322266600000000000000665556644454456600000000000006665555544444456610000000000006665454544444446610000000000066665444544443336630000000000056665555522544356630000000000556666666645554456600000000000556666666643564666600000000666666666666543366666600000006666666666666553332666600000666666666666666655522216660000666666666444466555522211660000666666333222222556522111660000666644333222222266431111266000666644333221112224432111266000666544332221111226662111166660115544432211111222662111166666115543322111111122666111116666115544422211114442566611116666555555555211144422566661111666665554355542244222366661111666665554344542225544366665322266655566554442223344366665322266655455533442111111166665422236654422222442111111126666432236654422222444332231125666433222665422225555333233225666433322655432345442222223325666433322655433344433223332225666443333665533455533211332225666444333665532455500011332222666444433365532245555522333322224444443335552344411112555442222224443333554344411111356555443322243333344444442222336566554432222333334444444333226563333332222332233443332211224422223332222',pal:[['Gris claro', '#b9c4c3'], ['Piel clara', '#d39677'], ['Canela', '#ad6f4c'], ['Café', '#8d5534'], ['Café oscuro', '#693f25'], ['Negro', '#3c2314'], ['Azul oscuro', '#090704']]},
+ {n:'Foto 4',w:30,h:40,g:'666655555566655555666565665555666655535566655555666565565555666664533556655555466555566566666664555555655555466655556666466664556655665555566656666666446665555566665555666556666666546666332222265566666555566666554663222111226666663266666666554633211100112556663211666666456332211100012356633211336666456333211000012366633211136666566332221000012266633112223666566332222102222266633333333666563233222112211266632332333666333222212212222266332322222666332211012111122266322322222666232100011111101136633322222200232111121111100136633322222000232111221111111166653332223000332112211111111166653322223000632112210001111266633322222000632111111011111266333220000111652111111111111660002200000010653221110011122661001000000010633331111111225551000000000000633333333223335555000002200000633333665553335565554402200000332233355552235565555551110000432223333332245565555554110000432222223222245565555554550000444222222114445565555565555110444422221144445565555665555500444444222444445566556555555542444444444454445566566565555555004445444454445556555565555555004555554455555556555555555555505555554255555556555555555555555555554255555556555555555555555555555255555556555555555555555555554455555556555555555555',pal:[['Piel clara', '#b5a09a'], ['Canela', '#a6745f'], ['Café', '#795342'], ['Café oscuro', '#4d3023'], ['Negro', '#1f2b37'], ['Azul oscuro', '#0a1721'], ['Gris oscuro', '#040507']]}];
+PICS.forEach(p=>{if(typeof p.g=='string')p.g=[...p.g].map(Number)});
 let pi=0,sel=0,paint=[],cDone=false,cDrag=false,cFlash=0,cBorrar=0,cSparks=[],lastWrong=-1;
 const remC=k=>{let n=0;for(let i=0;i<NC;i++)if(!paint[i]&&PICS[pi].g[i]==k)n++;return n};
 const nextC=()=>{const n=PICS[pi].pal.length;for(let j=0;j<n;j++){const k=(sel+j)%n;if(remC(k))return k}return sel};
 function saveC(){try{localStorage.setItem('arita-color-'+pi,paint.map(b=>b?1:0).join(''))}catch(e){}}
-function loadC(){paint=null;try{const s=localStorage.getItem('arita-color-'+pi);if(s&&s.length==NC)paint=[...s].map(x=>x=='1')}catch(e){}
+function loadC(){const P_=PICS[pi];GC=P_.w||18;GR=P_.h||24;CS=360/GC;NC=GC*GR;paint=null;try{const s=localStorage.getItem('arita-color-'+pi);if(s&&s.length==NC)paint=[...s].map(x=>x=='1')}catch(e){}
   if(!paint)paint=Array(NC).fill(false);sel=0;sel=nextC();cDone=paint.every(Boolean);cSparks=[];renderPal();hintC();aLbl.textContent=cDone?'Siguiente':'Pista';say('')}
 function hintC(){hint.innerHTML='Dibujo <b>'+(pi+1)+'</b> de '+PICS.length+': <b>'+PICS[pi].n+'</b>. '+(cDone?'¡Lo terminaste! Toca A para el siguiente dibujo.':'Escoge un color y pinta los cuadritos que tienen su número. Puedes arrastrar el dedo. ◀ ▶ cambian el dibujo.')}
 function renderPal(){palEl.innerHTML=PICS[pi].pal.map(([n,c],k)=>{const f=remC(k);return'<button data-k="'+k+'" aria-pressed="'+(k==sel)+'"'+(f?'':' class="ok"')+'><span class="sw" style="background:'+c+'">'+(k+1)+'</span>'+n+'<small>'+(f?'faltan '+f:'¡listo!')+'</small></button>'}).join('')}
@@ -724,7 +835,7 @@ function actC(){if(cDone)return picC(1);if(!remC(sel))sel=nextC();renderPal();cF
 function borrarC(){if(Date.now()-cBorrar>2500){cBorrar=Date.now();toast('Toca B otra vez para borrar');return blip(330)}
   cBorrar=0;paint=Array(NC).fill(false);saveC();loadC();toast('Dibujo borrado');blip(250)}
 function drawC(){const d=cx4,P_=PICS[pi];d.setTransform(1,0,0,1,0,0);d.fillStyle='#ffffff';d.fillRect(0,0,360,480);
-  d.font='700 12px "Pixelify Sans",monospace';d.textAlign='center';d.textBaseline='middle';
+  d.font='700 '+Math.max(7,Math.round(CS*.6))+'px "Pixelify Sans",monospace';d.textAlign='center';d.textBaseline='middle';
   const pulse=cFlash>0?(Math.sin(cFlash/4)+1)/2:0;if(cFlash>0)cFlash--;
   for(let i=0;i<NC;i++){const x=(i%GC)*CS,y=Math.floor(i/GC)*CS,k=P_.g[i];
     if(paint[i]){d.fillStyle=P_.pal[k][1];d.fillRect(x,y,CS,CS);continue}
