@@ -410,8 +410,11 @@ function orders(){const sig=slots.map(c=>c&&c.st=='wait'?c.r:'-').join()+plate.j
 function resetK(){kRun=false;kDone=false;slots=[null,null];plate=[];baked=false;inOven=false;plancha=null;olla=null;served=0;arrived=0;coins=0;kHearts=[];ordSig='x';
   say('LA COCINA<br>DE ARITA','si');hint.textContent='Toca A para abrir el restaurante. Mira lo que pide cada cliente arriba de su cabeza y en las tarjetas de pedidos, arma el plato con los ingredientes y toca al cliente para servirle.';hud();orders()}
 function startK(){resetK();kRun=true;nextIn=.6;say('');hint.textContent='La carne va a la plancha, los fideos y el tteok a la olla y la pizza al horno. Toca la estación para sacar lo que está listo. B bota el plato.';blip(660)}
-function endK(){kRun=false;kDone=true;say('¡DÍA<br>COMPLETO!','fin si');blip(880);setTimeout(()=>blip(1175),140);orders();
-  hint.textContent='Atendiste '+served+' de '+DAY+' clientes y ganaste '+coins+' monedas. '+(served>=17?'¡La mejor chef del mundo!':served>=10?'¡Muy bien, chef!':'¡Mañana te sale mejor!')+' Toca A para otro día.'}
+function endK(){kRun=false;kDone=true;orders();
+  if(served>=10){say('¡DÍA<br>COMPLETO!','fin si');blip(880);setTimeout(()=>blip(1175),140);
+    hint.textContent='¡Ganaste! Atendiste '+served+' de '+DAY+' clientes y ganaste '+coins+' monedas. '+(served>=17?'¡La mejor chef del mundo!':'¡Muy bien, chef!')+' Toca A para otro día.'}
+  else{say('¡PERDISTE!<br>INTÉNTALO OTRA VEZ','si');blip(300);setTimeout(()=>blip(180),180);
+    hint.textContent='Atendiste '+served+' de '+DAY+' clientes. Para ganar tienes que atender al menos 10. ¡Mañana te sale mejor! Toca A para intentarlo otra vez.'}}
 function spawnC(i){const ks=Object.keys(RECIPES);slots[i]={r:ks[Math.floor(Math.random()*ks.length)],look:LOOKS[Math.floor(Math.random()*LOOKS.length)],p:1,max:Math.max(30,50-arrived*2),x:i?KW+16:-16,st:'in',mood:0,wrong:0};arrived++;hud();blip(520)}
 function addPlate(id){if(inOven)return no('El plato está en el horno');if(plate.includes(id))return no('Ya tiene '+NAMES[id].toLowerCase());if(plate.length>=6)return no('El plato está lleno');plate.push(id);baked=false;blip(520)}
 function trayTap(id){if(!kRun)return startK();const s=COOK[id];
