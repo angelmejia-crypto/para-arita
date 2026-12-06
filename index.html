@@ -1,4 +1,4 @@
-y<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -168,7 +168,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1
 <main class="wrap">
   <div class="topbar">
     <p class="para">Para mi <b>Arita</b> <svg class="ph" viewBox="0 0 7 6" aria-label="corazón" shape-rendering="crispEdges"><path fill="#ff8fb8" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/><path fill="#ffd1e2" d="M1 1h1v1H1z"/></svg></p>
-<button class="mus" id="mus" aria-pressed="true" aria-label="Música de fondo">♫ Música</button>
+<button class="mus" id="mus" aria-pressed="true" aria-label="Música de fondo">♫ Música</button><button class="mus" id="sig" aria-label="Siguiente canción">⏭</button>
 </div>
 <div class="dias" id="dias" aria-live="polite"></div>
   <div class="carts" id="carts">
@@ -854,7 +854,7 @@ const mus={on:true,timer:0,next:0,step:0,out:null};
 try{if(localStorage.getItem('arita-musica')=='0')mus.on=false}catch(e){}
 const musBtn=document.getElementById('mus');musBtn.setAttribute('aria-pressed',mus.on);
 // canciones de fondo (YouTube): suenan mientras juegas y se repiten en orden
-const SONGS=[{id:'D0hh2030xOg',t:'Todo Cambió'},{id:'04gOljY3Q9M',t:'Sólo para Ti'},{id:'KmOVNVZEP9o',t:'Only'}];
+const SONGS=[{id:'D0hh2030xOg',t:'Todo Cambió'},{id:'04gOljY3Q9M',t:'Sólo para Ti'},{id:'KmOVNVZEP9o',t:'Only'},{id:'-BjZmE2gtdo',t:'Lover'}];
 let yt=null,ytReady=false,ytWant=false,song=0;
 function nextSong(){song=(song+1)%SONGS.length;if(yt)yt.loadVideoById(SONGS[song].id);if(ytWant)musBtn.textContent='♫ '+SONGS[song].t}
 (function(){const box=document.createElement('div');box.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';box.innerHTML='<div id="ytp"></div>';document.body.appendChild(box);
@@ -867,6 +867,7 @@ function musicOff(){ytWant=false;if(ytReady)yt.pauseVideo();musBtn.textContent='
 let gest=false;
 const firstGesture=e=>{if(gest||(e.target&&e.target.closest&&e.target.closest('#mus')))return;gest=true;if(mus.on)musicOn()};
 addEventListener('pointerdown',firstGesture);addEventListener('keydown',firstGesture);
+const nextBtn=document.getElementById('sig');nextBtn.addEventListener('click',()=>{gest=true;if(!mus.on){mus.on=true;musBtn.setAttribute('aria-pressed',true);try{localStorage.setItem('arita-musica','1')}catch(e){}}ytWant=true;nextSong();if(ytReady)yt.playVideo()});
 musBtn.addEventListener('click',()=>{gest=true;mus.on=!mus.on;musBtn.setAttribute('aria-pressed',mus.on);try{localStorage.setItem('arita-musica',mus.on?'1':'0')}catch(e){}mus.on?musicOn():musicOff()});
 
 // ---------- cartuchos ----------
