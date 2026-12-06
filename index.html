@@ -876,7 +876,7 @@ if(e==2)bongo(t0,260,.035);if(e==6)bongo(t0,330,.05);if(e==7)bongo(t0,440,.04);
 const m=MEL[s];if(m){let n=1;while(n<4&&!MEL[(s+n)%64])n++;tone(hz(m),t0,E8*n*1.15+.15,'triangle',.034,.02)}
 mus.step++;mus.next+=E8}}
 // canciones de fondo (YouTube): suenan mientras juegas y se repiten en orden
-const SONGS=[{id:'D0hh2030xOg',t:'Todo Cambió'},{id:'CnEZteulvm4',t:'Todo de Ti'}];
+const SONGS=[{id:'D0hh2030xOg',t:'Todo Cambió'}];
 let yt=null,ytReady=false,ytWant=false,song=0;
 function nextSong(){song=(song+1)%SONGS.length;if(yt)yt.loadVideoById(SONGS[song].id);if(ytWant)musBtn.textContent='♫ '+SONGS[song].t}
 (function(){const box=document.createElement('div');box.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';box.innerHTML='<div id="ytp"></div>';document.body.appendChild(box);
