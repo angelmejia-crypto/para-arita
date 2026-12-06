@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+y<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -854,7 +854,7 @@ const mus={on:true,timer:0,next:0,step:0,out:null};
 try{if(localStorage.getItem('arita-musica')=='0')mus.on=false}catch(e){}
 const musBtn=document.getElementById('mus');musBtn.setAttribute('aria-pressed',mus.on);
 // canciones de fondo (YouTube): suenan mientras juegas y se repiten en orden
-const SONGS=[{id:'D0hh2030xOg',t:'Todo Cambió'},{id:'CnEZteulvm4',t:'Todo de Ti'}];
+const SONGS=[{id:'D0hh2030xOg',t:'Todo Cambió'},{id:'04gOljY3Q9M',t:'Sólo para Ti'},{id:'KmOVNVZEP9o',t:'Only'}];
 let yt=null,ytReady=false,ytWant=false,song=0;
 function nextSong(){song=(song+1)%SONGS.length;if(yt)yt.loadVideoById(SONGS[song].id);if(ytWant)musBtn.textContent='♫ '+SONGS[song].t}
 (function(){const box=document.createElement('div');box.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';box.innerHTML='<div id="ytp"></div>';document.body.appendChild(box);
