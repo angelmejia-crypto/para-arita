@@ -875,11 +875,17 @@ guira(t0,e%2?.012:.022);
 if(e==2)bongo(t0,260,.035);if(e==6)bongo(t0,330,.05);if(e==7)bongo(t0,440,.04);
 const m=MEL[s];if(m){let n=1;while(n<4&&!MEL[(s+n)%64])n++;tone(hz(m),t0,E8*n*1.15+.15,'triangle',.034,.02)}
 mus.step++;mus.next+=E8}}
-function musicOn(){try{ac=ac||new AudioContext();if(ac.state=='suspended')ac.resume();
-  if(!mus.out){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6000;mus.out=ac.createGain();mus.out.gain.value=0;mus.out.connect(lp).connect(ac.destination)}
-  mus.out.gain.cancelScheduledValues(ac.currentTime);mus.out.gain.setTargetAtTime(.6,ac.currentTime,.6);
-  if(!mus.timer){mus.next=ac.currentTime+.15;mus.timer=setInterval(sched,200);sched()}}catch(e){}}
-function musicOff(){if(!mus.out)return;mus.out.gain.cancelScheduledValues(ac.currentTime);mus.out.gain.setTargetAtTime(0,ac.currentTime,.25);clearInterval(mus.timer);mus.timer=0}
+// canciones de fondo (YouTube): suenan mientras juegas y se repiten en orden
+const SONGS=[{id:'D0hh2030xOg',t:'Todo Cambió'},{id:'CnEZteulvm4',t:'Todo de Ti'}];
+let yt=null,ytReady=false,ytWant=false,song=0;
+function nextSong(){song=(song+1)%SONGS.length;if(yt)yt.loadVideoById(SONGS[song].id);if(ytWant)musBtn.textContent='♫ '+SONGS[song].t}
+(function(){const box=document.createElement('div');box.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';box.innerHTML='<div id="ytp"></div>';document.body.appendChild(box);
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{width:1,height:1,videoId:SONGS[0].id,playerVars:{playsinline:1,controls:0},
+    events:{onReady:()=>{ytReady=true;yt.setVolume(70);if(ytWant)yt.playVideo()},
+      onStateChange:e=>{if(e.data===0)nextSong()},onError:()=>nextSong()}})};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})();
+function musicOn(){ytWant=true;if(ytReady)yt.playVideo();musBtn.textContent='♫ '+SONGS[song].t}
+function musicOff(){ytWant=false;if(ytReady)yt.pauseVideo();musBtn.textContent='♫ Música'}
 let gest=false;
 const firstGesture=e=>{if(gest||(e.target&&e.target.closest&&e.target.closest('#mus')))return;gest=true;if(mus.on)musicOn()};
 addEventListener('pointerdown',firstGesture);addEventListener('keydown',firstGesture);
